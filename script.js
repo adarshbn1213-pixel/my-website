@@ -283,6 +283,13 @@ document.querySelectorAll(".launch-btn").forEach(b=>{
   b.onclick=()=>launch(b.dataset.game);
 });
 document.getElementById("restartGame").addEventListener("click",()=>launch(activeId));
+  const gameOrder = ["shadow", "horror", "racing", "zone", "world"];
+
+document.getElementById("nextGame").addEventListener("click", () => {
+  const currentIndex = gameOrder.indexOf(activeId);
+  const nextIndex = (currentIndex + 1) % gameOrder.length;
+  launch(gameOrder[nextIndex]);
+});
 document.getElementById("gameSearch").addEventListener("input",e=>{
   const q=e.target.value.toLowerCase().trim();let count=0;
   document.querySelectorAll(".game-card").forEach(card=>{
